@@ -2563,7 +2563,26 @@ function setLang(l){
   if(l==='el'){ try{ sessionStorage.setItem('ekok-tab',TAB);}catch(e){} location.reload(); return; }
   setTab(TAB==='home'?'home':TAB,true); trNode(document.body);
 }
-function toggleLang(){ setLang(LANG==='en'?'el':'en'); }
+function toggleLang(){ const n=LANG==='en'?'el':'en'; gcHit('lang-'+n,'Γλώσσα '+n,true); setLang(n); }
+
+
+// ═══ Στατιστικά επισκεψιμότητας: GoatCounter (χωρίς cookies, χωρίς προσωπικά δεδομένα) ═══
+// Βάλτε εδώ τον κωδικό του λογαριασμού σας (π.χ. 'mykok' για mykok.goatcounter.com). Κενό = απενεργοποιημένο.
+const GC_CODE='ekok';
+const GC_BASE=(location.pathname.replace(/[^\/]*$/,'')||'/');
+function gcHit(path,title,ev){
+  if(!GC_CODE||location.protocol==='file:') return;
+  try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:path, title:title||path, event:!!ev}); }catch(e){}
+}
+(function(){
+  if(!GC_CODE||location.protocol==='file:') return;
+  window.goatcounter={no_onload:true};
+  const s=document.createElement('script'); s.async=true; s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+GC_CODE+'.goatcounter.com/count');
+  s.onload=()=>gcHit(GC_BASE+(TAB||'home'),'e-ΚΟΚ');
+  document.head.appendChild(s);
+})();
+{ const _st=setTab; let _last=''; setTab=function(t,noPush){ _st(t,noPush); const k=TAB==='info'?(INFO_G==='tr'?'trucks':'licences'):TAB; if(k!==_last){ _last=k; gcHit(GC_BASE+k,'e-ΚΟΚ · '+k); } }; }
 
 function render(){
   const el=document.getElementById('main');
