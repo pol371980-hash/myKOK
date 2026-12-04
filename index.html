@@ -2583,6 +2583,16 @@ function gcHit(path,title,ev){
   s.onload=()=>gcHit(GC_BASE+(TAB||'home'),'e-ΚΟΚ');
   document.head.appendChild(s);
 })();
+// Μετρήσεις χρήσης (συμβάντα) — ΔΕΝ μετράμε κείμενο αναζήτησης ούτε την αντιγραφή για βεβαίωση
+if(GC_CODE){
+  { const _od=openDetail; openDetail=function(id){ _od(id); const v=V.find(x=>x.id===id); if(v) gcHit((isInfo(v)?'card-':'v-')+id, GT(v).replace(/^ℹ️\s*/,'').slice(0,90), true); }; }
+  { const _os=openSign; openSign=function(i){ _os(i); const o=window.SIGNS&&SIGNS[i]; if(o) gcHit('sign-'+o.c,(o._gr?o._gr.t:o.t).slice(0,90),true); }; }
+  { const _sb=showBasketDetail; showBasketDetail=function(){ _sb(); gcHit('total-open','Σύνολο προστίμου — άνοιγμα',true); }; }
+  { const _ts=toggleSel; toggleSel=function(id,e){ const was=SELECTED.has(id); _ts(id,e); if(!was&&SELECTED.has(id)) gcHit('total-add','Σύνολο προστίμου — προσθήκη',true); }; }
+  { const _wa=wzAdd; wzAdd=function(id,e){ _wa(id,e); gcHit('total-add','Σύνολο προστίμου — προσθήκη',true); }; }
+  { const _r=render; let _lw=''; render=function(){ _r(); if(TAB==='wiz'){ if(WIZ!==_lw){ _lw=WIZ; gcHit('wiz-'+WIZ,'Βοηθός — '+({speed:'Ταχύτητα',alc:'Αλκοόλ',weight:'Βάρος/Διαστάσεις',tacho:'Ώρες οδήγησης',ready:'Ετοιμότητα'}[WIZ]||WIZ),true); } } else _lw=''; }; }
+  try{ if(!sessionStorage.getItem('ekok-gcmode')){ sessionStorage.setItem('ekok-gcmode','1'); const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; setTimeout(()=>gcHit(sa?'mode-installed':'mode-browser',sa?'Εγκατεστημένη εφαρμογή':'Από browser',true),1500); } }catch(e){}
+}
 { const _st=setTab; let _last=''; setTab=function(t,noPush){ _st(t,noPush); const k=TAB==='info'?(INFO_G==='tr'?'trucks':'licences'):TAB; if(k!==_last){ _last=k; gcHit(GC_BASE+k,'e-ΚΟΚ · '+k); } }; }
 
 function render(){
