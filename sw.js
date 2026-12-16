@@ -4,7 +4,7 @@
 // υπάρχει ίντερνετ), cache-first για εικονίδια/manifest.
 // Αλλάζεις το CACHE όταν θέλεις να καθαρίσουν τα παλιά caches.
 // ═══════════════════════════════════════════════════
-const CACHE = 'ekok-v97';
+const CACHE = 'ekok-v98';
 const PRECACHE = [
   './',
   './index.html',
@@ -44,6 +44,7 @@ self.addEventListener('fetch', e => {
   let url;
   try { url = new URL(req.url); } catch (_) { return; }
   if (url.origin !== self.location.origin) return;   // μόνο δικά μας αρχεία
+  if (url.pathname.endsWith('/status.json')) return;   // πάντα από το δίκτυο (απομακρυσμένο κλείσιμο)
 
   const isDoc = req.mode === 'navigate' ||
                 req.destination === 'document' ||
