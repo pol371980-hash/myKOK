@@ -4,7 +4,7 @@
 // υπάρχει ίντερνετ), cache-first για εικονίδια/manifest.
 // Αλλάζεις το CACHE όταν θέλεις να καθαρίσουν τα παλιά caches.
 // ═══════════════════════════════════════════════════
-const CACHE = 'ekok-v88';
+const CACHE = 'ekok-v89';
 const PRECACHE = [
   './',
   './index.html',
