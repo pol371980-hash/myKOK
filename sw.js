@@ -1,15 +1,17 @@
 // ═══════════════════════════════════════════════════
-// e-ΚΟΚ Service Worker
+// PolyKOK Service Worker
 // Στρατηγική: network-first για το HTML (πάντα η τελευταία έκδοση όταν
 // υπάρχει ίντερνετ), cache-first για εικονίδια/manifest.
 // Αλλάζεις το CACHE όταν θέλεις να καθαρίσουν τα παλιά caches.
 // ═══════════════════════════════════════════════════
-const CACHE = 'ekok-v152';
+const CACHE = 'ekok-v156';
 const PRECACHE = [
   './',
   './index.html',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable.png',
+  './apple-touch-icon.png',
   './manifest.json',
   './pinakides.js',
   './en.js'
